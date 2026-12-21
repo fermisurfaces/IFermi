@@ -12,6 +12,8 @@ jobs:
     # only run if commit is a push to master and the testing finished
     if: ${{ github.repository_owner == 'fermisurfaces' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && startsWith(github.event.workflow_run.head_branch, 'v0.') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # allow GITHUB_TOKEN to push to the gh-pages branch
 
     steps:
       - uses: actions/checkout@v3
@@ -38,7 +40,7 @@ jobs:
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
-          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs_build/
 
   deploy-pypi:
