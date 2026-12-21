@@ -1,5 +1,10 @@
 # Change log
 
+## v0.3.9
+
+* fix `matplotlib.cm.get_cmap` error  by @badw in https://github.com/fermisurfaces/IFermi/pull/533
+* Fix AttributeError on Python 3.13: import multiprocessing.sharedctypes explicitly by @Andrew-S-Rosen in https://github.com/fermisurfaces/IFermi/pull/542
+
 ## v0.3.8
 
 * Fix compatibility with latest spglib version.
