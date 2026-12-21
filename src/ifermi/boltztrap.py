@@ -22,9 +22,10 @@ def bands_fft(equiv, coeffs, lattvec, nworkers=1):
         where nkpoints is the total number of k points on the grid.
     """
     import multiprocessing as mp
+    from multiprocessing.sharedctypes import RawArray
 
     dallvec = np.vstack(equiv)
-    sallvec = mp.sharedctypes.RawArray("d", dallvec.shape[0] * 3)
+    sallvec = RawArray("d", dallvec.shape[0] * 3)
     allvec = np.frombuffer(sallvec)
     allvec.shape = (-1, 3)
     dims = 2 * np.max(np.abs(dallvec), axis=0) + 1
